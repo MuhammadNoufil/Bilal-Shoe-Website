@@ -146,6 +146,57 @@ h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}.hero h1,.page-her
 @media(max-width:700px){header{height:70px;padding:0 5%}.menu{display:block}nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;padding:22px 7%;box-shadow:0 10px 20px #0001;align-items:flex-start;flex-direction:column}nav.open{display:flex}.hero{grid-template-columns:1fr;padding:48px 7%;gap:35px}.hero-pic{height:310px}.ticker{gap:12px;overflow:hidden;white-space:nowrap}.ticker span:nth-of-type(n+3){display:none}.section{padding:55px 7%}.heading{align-items:flex-start;flex-direction:column;gap:12px}.category-grid,.products,.values,.review-grid{grid-template-columns:repeat(2,1fr);gap:14px}.category img{height:190px}.product img{height:180px}.band,.cta{margin:0;flex-direction:column;align-items:flex-start;padding:40px 7%}.about-layout,.contact-layout{grid-template-columns:1fr;gap:30px}.about-layout img{height:300px}.page-hero{padding:60px 7%}.page-hero h1{font-size:46px}.map{height:320px}.footer-top{grid-template-columns:1fr 1fr;gap:28px}.modal{grid-template-columns:1fr}.modal-img{min-height:240px}}@media(max-width:390px){.category-grid,.products,.review-grid{grid-template-columns:1fr}.category img,.product img{height:240px}.footer-top{grid-template-columns:1fr}}
 @media(max-width:700px){.featured-picks,.three-picks{padding:55px 7%}.featured-picks-grid{grid-template-columns:1fr}.featured-pick{height:330px}.featured-pick-copy{left:20px;bottom:20px}.featured-pick-copy h3{font-size:26px}.three-picks-grid{grid-template-columns:1fr}.three-pick{height:330px}}
 @media(max-width:700px){.about-gallery{grid-template-columns:1fr}.about-gallery img,.about-gallery img:last-child{height:300px!important;margin-top:0}.collection-gallery{grid-template-columns:1fr;margin:0 7% 10px}.collection-gallery img{height:300px}.collection-gallery img:last-child{margin-top:0}}
+
+/* ===== Smooth 3D & Motion Enhancement ===== */
+:root{--lift-shadow:0 24px 55px rgba(36,33,29,.14)}
+body{overflow-x:hidden}
+.hero-pic,.featured-pick,.three-pick,.category,.product,.review-card,.modal,.best-popup{transform-style:preserve-3d;will-change:transform}
+.hero-pic{isolation:isolate;overflow:hidden;border-radius:2px;box-shadow:var(--lift-shadow);transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s ease}
+.hero-pic::before{content:"";position:absolute;inset:-18%;z-index:-1;background:radial-gradient(circle at var(--glow-x,70%) var(--glow-y,30%),rgba(255,255,255,.75),transparent 28%),linear-gradient(135deg,rgba(183,149,86,.12),transparent 45%);opacity:.9;transform:translateZ(-20px)}
+.hero-pic::after{content:"";position:absolute;left:8%;right:8%;bottom:-8%;height:24%;background:rgba(36,33,29,.22);filter:blur(22px);border-radius:50%;transform:translateZ(-35px);pointer-events:none}
+.hero-pic .stamp{box-shadow:0 18px 40px rgba(36,33,29,.16);backdrop-filter:blur(8px)}
+.featured-pick,.three-pick,.category,.product,.review-card{transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s ease,border-color .35s ease}
+.featured-pick:hover,.three-pick:hover{box-shadow:var(--lift-shadow)}
+.category{border-radius:2px}
+.category img,.three-pick img,.featured-pick img{backface-visibility:hidden}
+.product{transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s ease,border-color .35s ease}
+.product img{transform-origin:center bottom}
+.btn{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,background .35s ease}
+.btn::after{content:"";position:absolute;top:-50%;left:-35%;width:25%;height:200%;background:rgba(255,255,255,.22);transform:rotate(20deg);transition:left .65s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(36,33,29,.16)}
+.btn:hover::after{left:115%}
+.textlink,.footer-links-col a,nav a{transition:color .25s ease,transform .25s ease,border-color .25s ease}
+.textlink:hover{transform:translateX(4px)}
+.review-card{transform-style:preserve-3d}
+.review-card p,.review-card .reviewer,.review-card .stars{transform:translateZ(18px)}
+.modal-overlay.open .modal{box-shadow:0 35px 80px rgba(36,33,29,.32)}
+.best-overlay.open .best-popup{box-shadow:0 35px 80px rgba(36,33,29,.34)}
+.ticker i{display:inline-block;animation:tickerSpin 5s linear infinite}
+.mark{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease}
+.brand:hover .mark{transform:rotateY(180deg);box-shadow:0 8px 18px rgba(183,149,86,.22)}
+.reveal-item{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.2,.8,.2,1),transform .75s cubic-bezier(.2,.8,.2,1)}
+.reveal-item.is-visible{opacity:1;transform:translateY(0)}
+.reveal-item:nth-child(2){transition-delay:.08s}
+.reveal-item:nth-child(3){transition-delay:.16s}
+.reveal-item:nth-child(4){transition-delay:.24s}
+.page.active .page-hero>*{animation:heroRise .8s cubic-bezier(.2,.8,.2,1) both}
+.page.active .page-hero>*:nth-child(2){animation-delay:.08s}
+.page.active .page-hero>*:nth-child(3){animation-delay:.16s}
+.page.active .hero>*{animation:heroRise .85s cubic-bezier(.2,.8,.2,1) both}
+.page.active .hero>*:nth-child(2){animation-delay:.12s}
+@keyframes heroRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tickerSpin{to{transform:rotate(360deg)}}
+@media(max-width:700px){
+  .hero-pic,.featured-pick,.three-pick,.category,.product,.review-card{box-shadow:none}
+  .hero-pic{transform:none!important}
+  .featured-pick:hover,.three-pick:hover{box-shadow:0 14px 30px rgba(36,33,29,.12)}
+  .reveal-item{transform:translateY(18px);transition-duration:.55s}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal-item{opacity:1;transform:none}
+}
 </style>
 
 <script>
@@ -191,6 +242,62 @@ h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}.hero h1,.page-her
 			icon.replaceWith(link);
 		});
 		document.body.appendChild(footer);
+	}
+
+	function setupSmoothMotion() {
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+		const revealTargets = document.querySelectorAll(
+			'.featured-pick, .three-pick, .category, .product, .review-card, .value-card, .values > div, .faq-layout > *, .band > *, .about-layout > *, .contact-layout > *'
+		);
+		revealTargets.forEach(function (element) {
+			element.classList.add('reveal-item');
+		});
+
+		const observer = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('is-visible');
+					observer.unobserve(entry.target);
+				}
+			});
+		}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+		revealTargets.forEach(function (element) { observer.observe(element); });
+
+		const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+		if (!finePointer) return;
+
+		const tiltTargets = document.querySelectorAll(
+			'.hero-pic, .featured-pick, .three-pick, .category, .product, .review-card'
+		);
+		tiltTargets.forEach(function (element) {
+			let frame = null;
+			let tiltX = 0;
+			let tiltY = 0;
+
+			element.addEventListener('mousemove', function (event) {
+				const rect = element.getBoundingClientRect();
+				const x = (event.clientX - rect.left) / rect.width;
+				const y = (event.clientY - rect.top) / rect.height;
+				tiltY = (x - 0.5) * 10;
+				tiltX = (0.5 - y) * 8;
+
+				element.style.setProperty('--glow-x', (x * 100) + '%');
+				element.style.setProperty('--glow-y', (y * 100) + '%');
+				if (!frame) {
+					frame = requestAnimationFrame(function () {
+						element.style.transform = 'perspective(1100px) rotateX(' + tiltX + 'deg) rotateY(' + tiltY + 'deg) translateZ(5px)';
+						frame = null;
+					});
+				}
+			});
+
+			element.addEventListener('mouseleave', function () {
+				element.style.transform = '';
+				element.style.removeProperty('--glow-x');
+				element.style.removeProperty('--glow-y');
+			});
+		});
 	}
 
 	function setupQuickView() {
@@ -273,6 +380,7 @@ h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}.hero h1,.page-her
 		ensureContactPage();
 		ensureFooter();
 		setupQuickView();
+		setupSmoothMotion();
 		document.getElementById('nav').addEventListener('click', function (event) {
 			const link = event.target.closest('[data-page]');
 			if (!link) return;
